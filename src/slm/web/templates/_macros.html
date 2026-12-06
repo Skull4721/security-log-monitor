@@ -1,0 +1,32 @@
+{% macro sev(name) -%}
+<span class="sev sev-{{ name }}">{{ name }}</span>
+{%- endmacro %}
+
+{% macro techs(list) -%}
+{% for t in list %}<a class="tech" href="{{ t.url }}" target="_blank" rel="noopener" title="{{ t.name }} ({{ t.tactic }})">{{ t.id }}</a>{% endfor %}
+{%- endmacro %}
+
+{% macro keytext(key) -%}
+{% for k, v in key.items() %}<span class="kv"><span class="k">{{ k | replace('attrs.', '') }}</span> {{ v }}</span>{% endfor %}
+{%- endmacro %}
+
+{% macro alert_table(alerts) -%}
+<table class="grid">
+  <thead><tr><th>Severity</th><th>First seen (UTC)</th><th>Rule</th><th>ATT&amp;CK</th><th>Key</th><th class="num">Events</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for a in alerts %}
+    <tr>
+      <td>{{ sev(a.severity) }}</td>
+      <td class="mono">{{ a.first_seen | dt }}</td>
+      <td><a href="/alerts/{{ a.id }}">{{ a.title }}</a><div class="sub mono">{{ a.rule_id }}</div></td>
+      <td>{{ techs(a.techniques) }}</td>
+      <td>{{ keytext(a.group_key) }}</td>
+      <td class="num">{{ a.event_count }}</td>
+      <td><span class="status status-{{ a.status }}">{{ a.status }}</span></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="empty">No alerts match.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}

@@ -1,0 +1,33 @@
+id: SLM-004
+title: Successful logon right after many failures
+description: >
+  An account had several failed logons on a host and then logged on
+  successfully within a few minutes. A guessed password may now be in an
+  attacker's hands.
+severity: critical
+attack:
+  - id: T1110
+    name: Brute Force
+    tactic: Credential Access
+  - id: T1078
+    name: Valid Accounts
+    tactic: Initial Access
+detection:
+  type: sequence
+  first:
+    event_type: logon
+    outcome: failure
+  then:
+    event_type: logon
+    outcome: success
+  group_by: [host, user]
+  window: 15m
+  threshold: 5
+suppression:
+  window: 1h
+response: >
+  Contact the account owner to confirm the logon. If they cannot confirm it,
+  disable the account, end its sessions, reset the password and review what
+  the session did (processes, sudo, new accounts, file access).
+false_positives:
+  - A user who forgot a recently changed password and finally got it right.

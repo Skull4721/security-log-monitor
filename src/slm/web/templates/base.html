@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Alerts{% endblock %} · security-log-monitor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">SLM</span> security-log-monitor</a>
+  <nav>
+    <a href="/" class="{{ 'on' if active == 'overview' }}">Overview</a>
+    <a href="/alerts" class="{{ 'on' if active == 'alerts' }}">Alerts</a>
+    <a href="/techniques" class="{{ 'on' if active == 'techniques' }}">ATT&amp;CK</a>
+    <a href="/sources" class="{{ 'on' if active == 'sources' }}">Source IPs</a>
+  </nav>
+  <div class="scaninfo">
+    {% if stats.last_scan %}
+      Last scan {{ stats.last_scan.started_at | dt }} UTC ·
+      {{ stats.last_scan.events }} events · {{ stats.last_scan.malformed }} malformed skipped
+    {% else %}No scans yet{% endif %}
+  </div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

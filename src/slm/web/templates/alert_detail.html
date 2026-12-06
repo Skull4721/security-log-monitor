@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sev, keytext %}
+{% block title %}{{ alert.rule_id }} {{ alert.title }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/alerts">Alerts</a> / #{{ alert.id }}</p>
+<section class="panel detail-head">
+  <div class="title-row">
+    {{ sev(alert.severity) }}
+    <h1>{{ alert.title }}</h1>
+    <span class="mono sub">{{ alert.rule_id }}</span>
+  </div>
+  <p>{{ alert.description }}</p>
+  <div class="facts">
+    <div><span class="k">First seen</span> <span class="mono">{{ alert.first_seen | dt }} UTC</span></div>
+    <div><span class="k">Last seen</span> <span class="mono">{{ alert.last_seen | dt }} UTC</span></div>
+    <div><span class="k">Evidence events</span> {{ alert.event_count }}{% if alert.event_count > alert.evidence|length %} ({{ alert.evidence|length }} kept){% endif %}</div>
+    <div><span class="k">Rule hits merged</span> {{ alert.hit_count }}</div>
+    <div><span class="k">Key</span> {{ keytext(alert.group_key) }}</div>
+  </div>
+  <form class="status-form" method="post" action="/alerts/{{ alert.id }}/status">
+    <span class="k">Status</span>
+    {% for s in statuses %}
+      <button name="status" value="{{ s }}" class="{{ 'on' if alert.status == s }}">{{ s }}</button>
+    {% endfor %}
+  </form>
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>MITRE ATT&amp;CK</h2>
+    <ul class="attack">
+      {% for t in alert.techniques %}
+      <li><a href="{{ t.url }}" target="_blank" rel="noopener"><span class="mono">{{ t.id }}</span> {{ t.name }}</a><span class="sub">{{ t.tactic }}</span></li>
+      {% endfor %}
+    </ul>
+    {% if alert.context %}
+    <h3>Why it fired</h3>
+    <dl class="context">
+      {% for k, v in alert.context.items() %}
+      <dt>{{ k | replace('_', ' ') | capitalize }}</dt><dd>{% if v is iterable and v is not string %}{{ v | join(', ') or 'none' }}{% else %}{{ v }}{% endif %}</dd>
+      {% endfor %}
+    </dl>
+    {% endif %}
+  </section>
+  <section class="panel response">
+    <h2>Recommended response</h2>
+    <p>{{ alert.response }}</p>
+    {% if related %}
+    <h3>Related alerts (same user or source IP)</h3>
+    <ul class="related">
+      {% for r in related %}<li><span class="sev sev-{{ r.severity }}">{{ r.severity }}</span> <a href="/alerts/{{ r.id }}">{{ r.title }}</a> <span class="mono sub">{{ r.first_seen | dt }}</span></li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if rule and rule.false_positives %}
+    <h3>Known false positives</h3>
+    <ul>{% for fp in rule.false_positives %}<li>{{ fp }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Evidence timeline</h2>
+  <ol class="timeline">
+    {% for e in alert.evidence %}
+    <li class="ev ev-{{ e.outcome }}">
+      <div class="ev-time mono">{{ e.timestamp | dt }}<span class="delta">{{ e.delta }}</span></div>
+      <div class="ev-body">
+        <div class="ev-summary">
+          <span class="pill">{{ e.event_type }}</span>
+          <span class="outcome">{{ e.outcome }}</span>
+          {% if e.user %}<span class="kv"><span class="k">user</span> {{ e.user }}</span>{% endif %}
+          {% if e.attrs.target_user %}<span class="kv"><span class="k">target</span> {{ e.attrs.target_user }}</span>{% endif %}
+          {% if e.attrs.group %}<span class="kv"><span class="k">group</span> {{ e.attrs.group }}</span>{% endif %}
+          {% if e.source_ip %}<span class="kv"><span class="k">from</span> {{ e.source_ip }}{% if e.country %} · {{ e.country }}{% endif %}</span>{% endif %}
+          <span class="kv"><span class="k">host</span> {{ e.host }}</span>
+          {% if e.attrs.logon_type_name %}<span class="kv"><span class="k">logon</span> {{ e.attrs.logon_type_name }}</span>{% endif %}
+          {% if e.attrs.command %}<span class="kv"><span class="k">cmd</span> {{ e.attrs.command }}</span>{% endif %}
+        </div>
+        <code class="raw">{{ e.raw }}</code>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

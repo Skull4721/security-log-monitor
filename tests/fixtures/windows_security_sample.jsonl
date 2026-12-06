@@ -1,0 +1,14 @@
+﻿{"TimeCreated":"2026-12-01T16:41:00.0000000Z","EventId":4672,"RecordId":81239,"Computer":"SRV-FILE01.clinic.local","Provider":"Microsoft-Windows-Security-Auditing","Data":{"SubjectUserName":"itadmin"}}
+{"TimeCreated":"2026-12-01T16:40:09.0000000Z","EventId":1102,"RecordId":81238,"Computer":"SRV-FILE01.clinic.local","Provider":"Microsoft-Windows-Eventlog","Data":{"SubjectUserSid":"S-1-5-21-1-2-3-1103","SubjectUserName":"itadmin","SubjectDomainName":"CLINIC","SubjectLogonId":"0x3e7a1f"}}
+{"TimeCreated":"2026-12-01T15:15:00.0000000Z","EventId":4728,"RecordId":81237,"Computer":"DC01.clinic.local","Provider":"Microsoft-Windows-Security-Auditing","Data":{"MemberName":"CN=Eve,OU=Users,DC=clinic,DC=local","MemberSid":"S-1-5-21-1-2-3-1200","TargetUserName":"Domain Admins","SubjectUserName":"itadmin"}}
+{"TimeCreated":"2026-12-01T15:14:30.0000000Z","EventId":4732,"RecordId":81236,"Computer":"SRV-FILE01.clinic.local","Provider":"Microsoft-Windows-Security-Auditing","Data":{"MemberName":"-","MemberSid":"S-1-5-21-1-2-3-1104","TargetUserName":"Administrators","SubjectUserName":"itadmin"}}
+{"TimeCreated":"2026-12-01T15:12:04.0000000Z","EventId":4720,"RecordId":81235,"Computer":"WS-FRONTDESK01.clinic.local","Provider":"Microsoft-Windows-Security-Auditing","Data":{"TargetUserName":"helpdesk2","TargetSid":"S-1-5-21-1-2-3-1104","SubjectUserName":"itadmin"}}
+{"TimeCreated":"2026-12-01T14:05:02.0000000Z","EventId":4624,"RecordId":81234,"Computer":"SRV-FILE01.clinic.local","Provider":"Microsoft-Windows-Security-Auditing","Data":{"TargetUserName":"WS-EXAM02$","LogonType":"3","IpAddress":"10.20.1.22"}}
+{"TimeCreated":"2026-12-01T14:05:01.0000000Z","EventId":4624,"RecordId":81233,"Computer":"SRV-FILE01.clinic.local","Provider":"Microsoft-Windows-Security-Auditing","Data":{"TargetUserName":"SYSTEM","TargetDomainName":"NT AUTHORITY","LogonType":"5","IpAddress":"-"}}
+{"TimeCreated":"2026-12-01T14:05:00.0000000Z","EventId":4624,"RecordId":81232,"Computer":"SRV-FILE01.clinic.local","Provider":"Microsoft-Windows-Security-Auditing","Data":{"TargetUserName":"tnguyen","TargetDomainName":"CLINIC","LogonType":"10","IpAddress":"::ffff:10.20.1.15","IpPort":"0"}}
+{"TimeCreated":"2026-12-01T14:03:22.1234567Z","EventId":4625,"RecordId":81231,"Computer":"SRV-FILE01.clinic.local","Provider":"Microsoft-Windows-Security-Auditing","Data":{"SubjectUserSid":"S-1-0-0","SubjectUserName":"-","TargetUserName":"Administrator","TargetDomainName":"CLINIC","Status":"0xc000006d","FailureReason":"%%2313","SubStatus":"0xc000006a","LogonType":"3","LogonProcessName":"NtLmSsp ","AuthenticationPackageName":"NTLM","WorkstationName":"KALI","IpAddress":"10.20.1.77","IpPort":"50123"}}
+{"TimeCreated":"2026-12-01T16:42:00.0000000Z","EventId":4625,"Comp
+[1, 2, 3]
+{"EventId":4625,"Computer":"X","Data":{}}
+{"TimeCreated":"not a date","EventId":4625,"Computer":"X","Data":{}}
+{"TimeCreated":"2026-12-01T16:42:00Z","EventId":4720,"Computer":"X","Data":{}}

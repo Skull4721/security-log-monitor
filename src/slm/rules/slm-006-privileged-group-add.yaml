@@ -1,0 +1,35 @@
+id: SLM-006
+title: Account added to a privileged group
+description: >
+  A member was added to an administrative group (Windows 4728/4732/4756 or
+  Linux usermod/gpasswd), giving it admin or root-equivalent rights.
+severity: high
+attack:
+  - id: T1098
+    name: Account Manipulation
+    tactic: Persistence
+detection:
+  type: match
+  filter:
+    event_type: group_member_added
+    attrs.group:
+      - Administrators
+      - Domain Admins
+      - Enterprise Admins
+      - Schema Admins
+      - Account Operators
+      - Backup Operators
+      - Remote Desktop Users
+      - sudo
+      - wheel
+      - admin
+      - docker
+  group_by: [host, attrs.group, attrs.target_user]
+suppression:
+  window: 1h
+response: >
+  Confirm the change was approved. If not, remove the member from the group,
+  disable the account that made the change and look for other persistence
+  created in the same session.
+false_positives:
+  - Approved admin changes; correlate with the change calendar.

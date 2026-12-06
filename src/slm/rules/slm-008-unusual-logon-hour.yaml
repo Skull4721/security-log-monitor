@@ -1,0 +1,27 @@
+id: SLM-008
+title: Logon at an unusual hour for this user
+description: >
+  A successful logon at an hour of day (UTC) when this user has never been
+  active, based on a per-user baseline learned from earlier logons.
+severity: low
+attack:
+  - id: T1078
+    name: Valid Accounts
+    tactic: Initial Access
+detection:
+  type: rare_hour
+  filter:
+    event_type: logon
+    outcome: success
+  entity: user
+  learning_period: 3d
+  min_events: 20
+  tolerance_hours: 2
+suppression:
+  window: 24h
+response: >
+  Check with the user or their manager whether they were working at that
+  time. Review the source IP and what the session did. Escalate if it also
+  matches another alert, such as a new country or failures before success.
+false_positives:
+  - On-call work, travel across time zones, or a shift change.

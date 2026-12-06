@@ -1,0 +1,28 @@
+id: SLM-001
+title: SSH brute force against one account
+description: >
+  Many failed SSH logons for the same account from the same source IP on one
+  host in a short time. This is password guessing, usually automated.
+severity: high
+attack:
+  - id: T1110.001
+    name: "Brute Force: Password Guessing"
+    tactic: Credential Access
+detection:
+  type: threshold
+  filter:
+    source: linux
+    event_type: logon
+    outcome: failure
+    attrs.service: ssh
+  group_by: [host, source_ip, user]
+  window: 5m
+  threshold: 10
+suppression:
+  window: 1h
+response: >
+  Block the source IP at the firewall (or let fail2ban do it), confirm no
+  successful logon followed from that IP, and make sure password
+  authentication is disabled for SSH in favour of keys.
+false_positives:
+  - A script or monitoring job with an expired password retrying in a loop.

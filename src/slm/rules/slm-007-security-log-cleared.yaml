@@ -1,0 +1,23 @@
+id: SLM-007
+title: Security event log cleared
+description: >
+  The Windows Security log was cleared (event 1102). Legitimate clearing is
+  rare; attackers do it to remove evidence of what they did.
+severity: high
+attack:
+  - id: T1070.001
+    name: "Indicator Removal: Clear Windows Event Logs"
+    tactic: Defense Evasion
+detection:
+  type: match
+  filter:
+    event_type: log_cleared
+  group_by: [host]
+suppression:
+  window: 1h
+response: >
+  Treat the host as possibly compromised. Ask who cleared the log and why,
+  pull any copies already forwarded off the host, and review the account
+  that cleared it. Forward logs centrally so clearing one host loses nothing.
+false_positives:
+  - An administrator clearing a full log during troubleshooting.

@@ -1,0 +1,22 @@
+id: SLM-005
+title: New local account created
+description: >
+  A user account was created (Windows event 4720 or Linux useradd). Attackers
+  add accounts to keep access after the first foothold is cleaned up.
+severity: medium
+attack:
+  - id: T1136.001
+    name: "Create Account: Local Account"
+    tactic: Persistence
+detection:
+  type: match
+  filter:
+    event_type: account_created
+  group_by: [host, attrs.target_user]
+suppression:
+  window: 1h
+response: >
+  Check the creation against a change ticket or onboarding request. If nobody
+  expected it, disable the account and investigate the creating user's session.
+false_positives:
+  - Planned onboarding or software installers that create service accounts.

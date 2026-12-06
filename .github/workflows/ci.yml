@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Lint and test (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install -e .
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Validate bundled rules
+        run: slm rules validate
+      - name: Tests with coverage
+        run: pytest --cov=slm --cov-report=term-missing --cov-fail-under=85
+      - name: Detection evaluation (5 seeds)
+        run: slm evaluate --seeds 5
+
+  powershell:
+    name: PowerShell export script (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module -Name PSScriptAnalyzer -Scope CurrentUser -Force
+          $results = Invoke-ScriptAnalyzer -Path scripts -Recurse -Severity Warning, Error
+          $results | Format-Table -AutoSize
+          if ($results) { throw "PSScriptAnalyzer found $($results.Count) issue(s)" }
+      - name: Export Security events with Windows PowerShell 5.1
+        shell: powershell
+        run: .\scripts\Export-SecurityEvents.ps1 -Hours 24 -OutFile out\security-ps51.jsonl -Verbose
+      - name: Export Security events with PowerShell 7
+        shell: pwsh
+        run: .\scripts\Export-SecurityEvents.ps1 -Hours 24 -OutFile out\security-pwsh.jsonl -Verbose
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Parse the real exports
+        shell: pwsh
+        run: |
+          pip install -e .
+          slm scan out --no-store --fail-on-malformed

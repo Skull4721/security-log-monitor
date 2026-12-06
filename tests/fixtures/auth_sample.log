@@ -1,0 +1,7 @@
+Dec  1 10:15:32 bastion01 sshd[812]: Invalid user admin from 192.0.2.4 port 50122
+Dec  1 10:15:34 bastion01 sshd[812]: Failed password for invalid user admin from 192.0.2.4 port 50122 ssh2
+Dec  1 10:15:38 bastion01 sshd[812]: message repeated 2 times: [ Failed password for invalid user admin from 192.0.2.4 port 50122 ssh2]
+Dec  1 10:15:40 bastion01 sshd[812]: Connection closed by invalid user admin 192.0.2.4 port 50122 [preauth]
+Dec  1 10:2
+2026-12-01T10:20:00.000000+00:00 web01 sshd[900]: Accepted publickey for alice from 10.0.0.5 port 41000 ssh2: ED25519 SHA256:abc
+2026-12-01T10:22:00.000000+00:00 web01 sudo[901]:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx

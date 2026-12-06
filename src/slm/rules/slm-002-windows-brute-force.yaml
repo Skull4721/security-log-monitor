@@ -1,0 +1,27 @@
+id: SLM-002
+title: Windows brute force against one account
+description: >
+  Many failed Windows logons (event 4625) for one account on one host in a
+  short time, from any number of source addresses.
+severity: high
+attack:
+  - id: T1110.001
+    name: "Brute Force: Password Guessing"
+    tactic: Credential Access
+detection:
+  type: threshold
+  filter:
+    source: windows
+    event_type: logon
+    outcome: failure
+  group_by: [host, user]
+  window: 5m
+  threshold: 10
+suppression:
+  window: 1h
+response: >
+  Identify the source workstation or IP from the evidence, isolate it if it
+  is internal, check whether the account locked out, and reset the password
+  if any logon succeeded. Make sure RDP and SMB are not exposed to the internet.
+false_positives:
+  - A phone or mapped drive retrying with an old password after a password change.

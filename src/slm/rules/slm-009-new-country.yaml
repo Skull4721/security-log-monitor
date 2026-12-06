@@ -1,0 +1,30 @@
+id: SLM-009
+title: Logon from a country new for this user
+description: >
+  A successful logon from a country this user has never logged on from,
+  using GeoIP on the source address. Stolen credentials are often used from
+  infrastructure in another country.
+severity: medium
+attack:
+  - id: T1078
+    name: Valid Accounts
+    tactic: Initial Access
+  - id: T1133
+    name: External Remote Services
+    tactic: Persistence
+detection:
+  type: new_value
+  filter:
+    event_type: logon
+    outcome: success
+  entity: user
+  value: attrs.country
+  learning_period: 3d
+  min_events: 5
+suppression:
+  window: 24h
+response: >
+  Confirm with the user whether they are travelling or using a VPN. If not,
+  end their sessions, reset the password and review what the session did.
+false_positives:
+  - Travel, a new VPN exit node or a mobile carrier with foreign IP ranges.

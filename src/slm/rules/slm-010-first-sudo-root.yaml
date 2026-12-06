@@ -1,0 +1,29 @@
+id: SLM-010
+title: First sudo to root by this user
+description: >
+  A user ran a command as root through sudo for the first time since the
+  baseline started. Either their role changed or someone is using their
+  account to escalate privileges.
+severity: medium
+attack:
+  - id: T1548.003
+    name: "Abuse Elevation Control Mechanism: Sudo and Sudo Caching"
+    tactic: Privilege Escalation
+detection:
+  type: new_value
+  filter:
+    event_type: sudo
+    outcome: success
+    attrs.target_user: root
+  entity: user
+  value: attrs.target_user
+  learning_period: 3d
+  min_events: 0
+suppression:
+  window: 24h
+response: >
+  Ask the user (or their manager) whether they needed root. Review the
+  command in the evidence and the sudoers file; remove sudo rights that are
+  not needed.
+false_positives:
+  - A new team member or a role change that legitimately grants sudo.

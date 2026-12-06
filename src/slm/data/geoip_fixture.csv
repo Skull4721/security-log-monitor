@@ -1,0 +1,10 @@
+# Fake GeoIP data for demos and tests. NOT real geolocation.
+# Ranges come from the documentation-only blocks in RFC 5737 (TEST-NET-1/2/3),
+# split up and assigned made-up countries.
+cidr,country_code,country_name
+198.51.100.0/25,US,United States
+198.51.100.128/25,CA,Canada
+192.0.2.0/25,NL,Netherlands
+192.0.2.128/25,BR,Brazil
+203.0.113.0/25,RU,Russia
+203.0.113.128/25,KP,North Korea

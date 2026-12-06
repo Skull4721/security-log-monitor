@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sev %}
+{% block title %}Source IPs{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Top source IPs in alert evidence</h2>
+  <table class="grid">
+    <thead><tr><th>Source IP</th><th>Location (GeoIP)</th><th class="num">Alerts</th><th class="num">Events</th><th class="num">Accounts tried</th><th>First seen</th><th>Last seen</th><th>Worst</th></tr></thead>
+    <tbody>
+    {% for s in sources %}
+      <tr>
+        <td class="mono"><a href="/alerts?ip={{ s.source_ip }}">{{ s.source_ip }}</a></td>
+        <td>{{ s.country }}</td>
+        <td class="num">{{ s.alerts }}</td>
+        <td class="num">{{ s.events }}</td>
+        <td class="num">{{ s.users }}</td>
+        <td class="mono">{{ s.first_seen | dt }}</td>
+        <td class="mono">{{ s.last_seen | dt }}</td>
+        <td>{{ sev(s.max_rank | sevname) }}</td>
+      </tr>
+    {% else %}<tr><td colspan="8" class="empty">No source IPs in alert evidence.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sev %}
+{% block title %}ATT&amp;CK{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Alerts by ATT&amp;CK technique</h2>
+  <table class="grid">
+    <thead><tr><th>Technique</th><th>Tactic</th><th>Alerts</th><th class="num">Events</th><th>Highest severity</th></tr></thead>
+    <tbody>
+    {% for t in techniques %}
+      <tr>
+        <td><a href="/alerts?technique={{ t.technique_id }}"><span class="mono">{{ t.technique_id }}</span> {{ t.name }}</a> <a class="ext" href="{{ t.url }}" target="_blank" rel="noopener">attack.mitre.org</a></td>
+        <td>{{ t.tactic }}</td>
+        <td class="barcell"><span class="bar"><span class="bar-fill fill-{{ t.max_rank | sevname }}" style="width: {{ (100 * t.alerts / max_tech) | round(0) }}%"></span></span> {{ t.alerts }}</td>
+        <td class="num">{{ t.events }}</td>
+        <td>{{ sev(t.max_rank | sevname) }}</td>
+      </tr>
+    {% else %}<tr><td colspan="5" class="empty">No alerts yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="panel">
+  <h2>Rule coverage</h2>
+  <table class="grid compact">
+    <thead><tr><th>Rule</th><th>Type</th><th>Severity</th><th>Techniques</th></tr></thead>
+    <tbody>
+    {% for r in rules %}
+      <tr>
+        <td><a href="/alerts?rule={{ r.id }}"><span class="mono">{{ r.id }}</span> {{ r.title }}</a></td>
+        <td class="mono">{{ r.detection.type }}</td>
+        <td>{{ sev(r.severity) }}</td>
+        <td>{% for t in r.attack %}<a class="tech" href="{{ t.to_model().url }}" target="_blank" rel="noopener" title="{{ t.name }}">{{ t.id }}</a>{% endfor %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
