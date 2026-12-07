@@ -1,5 +1,7 @@
 # security-log-monitor
 
+[![CI](https://github.com/Skull4721/security-log-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/Skull4721/security-log-monitor/actions/workflows/ci.yml)
+
 A small SIEM-style detection tool. It reads Windows Security events and Linux
 `auth.log` files, normalizes them into one event schema, runs YAML detection
 rules over them with sliding time windows and per-user baselines, and raises
@@ -319,6 +321,25 @@ lints the PowerShell script with PSScriptAnalyzer, runs it for real against the
 runner's Security log in both Windows PowerShell 5.1 and PowerShell 7, and
 parses the output with `slm scan --fail-on-malformed`.
 
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Language | Python 3.11+, PowerShell |
+| Web | FastAPI, Uvicorn, Jinja2 |
+| Rules | YAML detection rules validated with Pydantic |
+| Log sources | Windows Security events and Linux auth logs |
+| Mapping | MITRE ATT&CK techniques |
+| Quality | pytest, Ruff, PSScriptAnalyzer |
+| CI | GitHub Actions on Linux and Windows |
+
+## What CI checks
+
+Every push and pull request runs [GitHub Actions](.github/workflows/ci.yml):
+
+- **Lint and test (Python)**: Ruff; Validate bundled rules; Tests with coverage; Detection evaluation (5 seeds)
+- **PowerShell export script (Windows)**: PSScriptAnalyzer; Export Security events with Windows PowerShell 5.1; Export Security events with PowerShell 7; Parse the real exports
+
 ## Design decisions and trade-offs
 
 - **Pure Python detectors instead of SQL queries.** Streaming events through
@@ -362,8 +383,9 @@ parses the output with `slm scan --fail-on-malformed`.
   NTLM (4776), PowerShell and Sysmon events are not.
 - The dashboard has no authentication or CSRF protection. Keep it on localhost.
 - The detection numbers come from synthetic data (see above).
-- The PowerShell script and the Windows CI job could not be run in the Linux
-  environment where this was built; the Windows job is the check that it works.
+- The PowerShell export script has not been run on a production domain controller. CI runs it on a
+  hosted Windows runner with Windows PowerShell 5.1 and PowerShell 7, exports real Security events,
+  and checks that the parser reads them (passing).
 
 ## Ideas for later
 
