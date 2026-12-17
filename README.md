@@ -11,19 +11,9 @@ dashboard or on the command line.
 
 ![Overview dashboard](docs/overview.png)
 
-## The problem
+## Detection scope
 
-A small office or clinic usually has no SOC and no SIEM budget, but it still has
-an SSH server facing the internet and a Windows file server that someone could
-brute force. The logs that would show an attack already exist. Nobody reads
-them, because they are mostly noise: internet scanners, people mistyping
-passwords, service accounts logging on every few minutes.
-
-This project does the first job of a SOC analyst on those logs: separate the
-noise from the few events that matter, explain why each one matters, and give a
-concrete next step. It is also a way to practise the skills that come after help
-desk: reading raw Windows and Linux security logs, knowing what normal looks
-like, and mapping behaviour to ATT&CK.
+The monitor processes Windows Security and Linux authentication logs to identify events that warrant review. Detection rules distinguish expected activity from suspicious patterns, attach evidence, and map relevant findings to MITRE ATT&CK.
 
 ## Features
 
@@ -229,9 +219,7 @@ evidence counts as a false positive.
 - The extra SLM-009 in `brute_then_success` is correct: the attacker's
   successful logon also came from a country new for that user.
 
-Read these numbers for what they are. The benign data is synthetic and I wrote
-both the generator and the rules, so this shows the rules ignore the noise
-patterns the generator models (scanner bursts of 1-4 guesses, 1-2 password
+These results use synthetic data developed alongside the detection rules. They measure whether the rules ignore the modeled noise patterns (scanner bursts of 1-4 guesses, 1-2 password
 typos, 24/7 service accounts, machine-account and service logons, rsyslog
 "message repeated" lines). It is not a false-positive rate for a real network.
 The test suite runs the same checks on 5 seeds for the benign week and every
@@ -387,7 +375,7 @@ Every push and pull request runs [GitHub Actions](.github/workflows/ci.yml):
   hosted Windows runner with Windows PowerShell 5.1 and PowerShell 7, exports real Security events,
   and checks that the parser reads them (passing).
 
-## Ideas for later
+## Roadmap
 
 - More Windows sources: Kerberos/NTLM failures for domain controllers, 4740
   lockouts, 4698 scheduled tasks, Sysmon process events.
